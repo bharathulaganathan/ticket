@@ -4,10 +4,7 @@
     {{ message }}
     <form action="/" method="post">
         <input type="text" name="person" placeholder="Name" autofocus>
-        {% for movie in movies %}
-            <input type="radio" name="movie" value="{{movie}}">
-            <label>{{movie}}</label>
-        {% endfor %}
+            <input type="text" name="movie" placeholder="Movie">
             <input type="radio" name="gender" value="Male">
             <label>Male</label>
             <input type="radio" name="gender" value="Female">

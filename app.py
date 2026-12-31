@@ -4,18 +4,14 @@ app = Flask(__name__)
 
 bookings = []
 
-movies = ["Irandu Vaanam", "AOT", "3", "Day Dreamer", "Premam"]
-
 
 @app.route("/", methods=["GET", "POST"])
 def index():
     if request.method == "GET":
-        return render_template("booking.html", movies=movies)
+        return render_template("booking.html")
     if request.method == "POST":
         human = request.form["person"]
         movie = request.form["movie"]
-        if movie not in movies:
-            return render_template("booking.html",movies=movies, message=f"{movie} not screened")
         bookings.append({"name":human, "movie":movie})
         return render_template("success.html", name=human, movie=movie)
 
